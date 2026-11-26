@@ -1,120 +1,94 @@
-# Jupyter Notebook Web Template 🪐
+# JupyterLite Web Integration
 
-A clean, turnkey template for integrating interactive **Jupyter Notebooks** into any web application, LMS, documentation site, or developer tool.
+A lightweight web integration template embedding in-browser Jupyter notebooks using Pyodide (WebAssembly) and Cloudflare Pages.
 
-Runs Python **100% in the browser** using **WebAssembly (Pyodide)** and deploys to **Cloudflare Pages** with zero backend infrastructure, zero cloud server costs, and instant global edge caching.
+Python executes entirely client-side inside the browser. No remote kernel servers, containers, or backend infrastructure are required.
 
----
+## Features
 
-## ✨ Features
+- **Client-Side Execution:** Runs Python code locally via Pyodide and WebAssembly.
+- **Pre-installed Scientific Libraries:** Includes NumPy, Pandas, Matplotlib, and SymPy.
+- **Embedding Support:** Embeddable into web apps, dashboards, and docs via standard `<iframe>`.
+- **Static Hosting:** Fully static assets ready for Cloudflare Pages, Netlify, or GitHub Pages.
 
-- **Zero-Backend Architecture:** Powered by [JupyterLite](https://github.com/jupyterlite/jupyterlite) and [Pyodide](https://pyodide.org/). Python code runs entirely inside the visitor's browser thread via WebAssembly.
-- **Scientific Stack Out of the Box:** Pre-configured with **NumPy**, **Pandas**, **Matplotlib**, and **SymPy** for computational and visual workflows.
-- **Clean Embedding Template:** Includes a responsive top toolbar with a notebook switcher, fullscreen toggle, standalone view, and direct `.ipynb` download.
-- **Drop-in `<iframe>` Support:** Easily embed the notebook into React, Vue, Svelte, Next.js, or static HTML pages.
-- **Cloudflare Pages Ready:** Pre-configured `_headers` file ensures optimal HTTP caching for WebAssembly binaries and JavaScript bundles.
-
----
-
-## 📁 Repository Structure
+## Project Structure
 
 ```text
-├── index.html                   # Main template interface embedding the notebook
-├── _headers                     # Cloudflare Pages edge caching and MIME types
-├── 404.html                     # Custom fallback error page
-├── jupyter-lite.json            # JupyterLite runtime configuration
-├── manifest.webmanifest         # PWA web manifest
-├── package.json                 # Project scripts and metadata
-├── files/                       # Pre-loaded starter notebooks
-│   ├── welcome.ipynb            # Introduction & quickstart tutorial
-│   └── data_science_demo.ipynb  # Pandas & Matplotlib analysis demo
-├── api/
-│   └── contents/all.json        # Virtual file system directory index
-├── notebooks/                   # Core JupyterLite Notebook UI application
-├── build/                       # Compiled JupyterLab and Lumino runtime assets
-├── extensions/                  # Federated plugins (Pyodide kernel, syntax highlighting)
-└── static/                      # Pyodide WebAssembly binaries & Python standard library
+├── index.html                   # Host page embedding the notebook iframe
+├── _headers                     # Cloudflare Pages caching rules for WASM assets
+├── 404.html                     # Fallback error page
+├── jupyter-lite.json            # Runtime configuration
+├── manifest.webmanifest         # Web app manifest
+├── package.json                 # Project scripts and dependencies
+├── files/                       # Pre-loaded notebook files
+│   ├── welcome.ipynb            # Environment check and basic plotting
+│   └── data_science_demo.ipynb  # Pandas data aggregation example
+├── api/contents/all.json        # Directory listing for the virtual filesystem
+├── notebooks/                   # JupyterLite notebook application
+├── build/                       # JupyterLab and Lumino compiled bundles
+├── extensions/                  # Pyodide kernel extensions
+└── static/                      # Pyodide WASM binaries and Python standard library
 ```
 
----
+## Local Development
 
-## 🚀 Quick Start (Local Development)
+Serve the root directory with any local static HTTP server:
 
-Because WebAssembly and Service Workers require a secure origin (`http://localhost` or `https://`), serve the directory using any local HTTP server:
-
-### Option A: Using Node (Recommended)
 ```bash
+# Using Node.js
 npx serve .
-```
 
-### Option B: Using Python
-```bash
+# Or using Python
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080` in your browser. The Pyodide kernel will initialize automatically on the first cell execution.
+Open `http://localhost:8080` in your browser.
 
----
+## Embedding
 
-## 🧩 Embedding into Your Own Website
-
-You can embed this notebook workspace into any web page or dashboard with a standard HTML `<iframe>`:
+To embed the notebook inside an existing application:
 
 ```html
 <iframe
-  src="https://your-pages-subdomain.pages.dev/notebooks/index.html?path=welcome.ipynb"
+  src="https://your-domain.pages.dev/notebooks/index.html?path=welcome.ipynb"
   width="100%"
-  height="720px"
+  height="700px"
   frameborder="0"
   allow="cross-origin-isolated"
 ></iframe>
 ```
 
-### URL Parameters
-- `path`: Name of the notebook file located in `files/` (e.g. `path=data_science_demo.ipynb`).
-- Direct access to the standalone notebook view is available at `/notebooks/index.html?path=<filename>`.
+### Parameters
+- `path`: Name of the notebook in `files/` (e.g., `path=welcome.ipynb`).
+- Standalone view: Directly accessible at `/notebooks/index.html?path=<filename>`.
 
----
+## Adding Notebooks
 
-## 📝 Adding Your Own Pre-loaded Notebooks
-
-1. Save your `.ipynb` notebook file inside the `files/` directory (e.g., `files/my_project.ipynb`).
-2. Add an entry to `api/contents/all.json` under `"content"`:
+1. Add your `.ipynb` file to the `files/` directory.
+2. Register the file in `api/contents/all.json` under `"content"`:
    ```json
    {
-     "name": "my_project.ipynb",
-     "path": "my_project.ipynb",
+     "name": "example.ipynb",
+     "path": "example.ipynb",
      "type": "notebook",
      "writable": true
    }
    ```
-3. (Optional) Add your notebook as an option in `index.html`'s `<select id="notebookSelector">`.
+3. (Optional) Add an `<option>` entry to `index.html`'s `<select id="notebookSelector">`.
 
----
+## Cloudflare Pages Deployment
 
-## ☁️ Deploying to Cloudflare Pages
+Deploy using Wrangler:
 
-### Direct Deployment with Wrangler CLI
 ```bash
-# 1. Log in to Cloudflare (one-time)
-npx wrangler login
-
-# 2. Deploy the current folder
-npx wrangler pages deploy . --project-name=jupyter-notebook-template
+npx wrangler pages deploy . --project-name=jupyterexam --branch=main
 ```
 
-### Git Integration (Continuous Deployment)
-1. Push this repository to GitHub.
-2. In the **Cloudflare Dashboard** → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-3. Select this repository:
-   - **Framework preset:** `None`
-   - **Build command:** (leave blank)
-   - **Build output directory:** `/` (or root)
-4. Click **Save and Deploy**. Any subsequent `git push` to `main` will automatically trigger an edge deployment.
+Or connect the repository to Cloudflare Pages:
+- **Build command:** (none)
+- **Output directory:** `/`
 
----
+## License
 
-## 📄 License
-
-- Template code: [MIT](LICENSE)
-- JupyterLite & Pyodide: Distributed under the Modified BSD License.
+- Template code: MIT
+- JupyterLite & Pyodide: Modified BSD License
