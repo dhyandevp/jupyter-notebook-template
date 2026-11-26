@@ -398,10 +398,14 @@
     "licensesUrl": "./lab/api/licenses",
     "litePluginSettings": {
       "@jupyterlite/pyodide-kernel-extension:kernel": {
-        "pipliteUrls": [
-          "./extensions/@jupyterlite/pyodide-kernel-extension/static/pypi/all.json?sha256=2eef5d56d249d64b3f88bb6036c70b54bd5b8ccbc243157e6fc77a4743e6eec7"
-        ],
-        "pyodideUrl": "./static/pyodide/pyodide.mjs"
+        "pyodideUrl": "https://cdn.jsdelivr.net/pyodide/v314.0.6/full/pyodide.mjs",
+        "loadPyodideOptions": {
+          "packages": [
+            "numpy",
+            "pandas",
+            "matplotlib"
+          ]
+        }
       }
     },
     "versionInfo": {
