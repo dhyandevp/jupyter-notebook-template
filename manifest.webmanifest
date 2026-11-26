@@ -1,0 +1,22 @@
+{
+  "short_name": "JupyterTemplate",
+  "name": "Jupyter Notebook Web Template",
+  "description": "In-browser Jupyter Notebook template powered by WebAssembly (Pyodide)",
+  "icons": [
+    {
+      "src": "./icon-120x120.png",
+      "type": "image/png",
+      "sizes": "120x120"
+    },
+    {
+      "src": "./icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "display": "standalone",
+  "scope": "./"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "jupyter-notebook-template",
+  "version": "1.0.0",
+  "description": "Turnkey web template for integrating Jupyter Notebooks into any web application, running client-side with WebAssembly (Pyodide) on Cloudflare Pages.",
+  "scripts": {
+    "start": "npx serve .",
+    "deploy": "npx wrangler pages deploy . --project-name=jupyterexam --branch=main"
+  },
+  "keywords": [
+    "jupyter",
+    "jupyterlite",
+    "pyodide",
+    "webassembly",
+    "python",
+    "template",
+    "cloudflare-pages"
+  ],
+  "author": "dhyandevp",
+  "license": "MIT",
+  "jupyterlite": {
+    "apps": [
+      "notebooks"
+    ]
+  }
+}

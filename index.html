@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jupyter Notebook Web Template | Client-Side Python</title>
+  <meta name="description" content="Turnkey web template for integrating Jupyter Notebooks into any web application, powered by WebAssembly (Pyodide) and Cloudflare Pages.">
+  <link rel="icon" type="image/x-icon" href="notebooks/favicon.ico">
+  <link rel="manifest" href="manifest.webmanifest">
+  
+  <!-- JupyterLite Root Configuration -->
+  <script id="jupyter-config-data" type="application/json" data-jupyter-lite-root=".">
+    {}
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-elevated: #1f2937;
+      --border: #374151;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --radius: 8px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      overflow: hidden;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 1.2rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--success);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 6px var(--success);
+    }
+
+    .controls-center {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      justify-content: center;
+      min-width: 240px;
+    }
+
+    .selector-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    select {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #283548;
+      border-color: #4b5563;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-icon-only {
+      padding: 0.42rem;
+    }
+
+    /* Notebook Frame Container */
+    .workspace {
+      flex: 1;
+      position: relative;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    iframe#notebookFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+
+    /* Loading Indicator */
+    #loader {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      gap: 1.2rem;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 3px solid rgba(249, 115, 22, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .loader-subtitle {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      max-width: 380px;
+      line-height: 1.5;
+    }
+
+    /* Modal / Drawer for Integration Guide */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.2rem;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #d1d5db;
+    }
+
+    .modal-body h3 {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #93c5fd;
+      overflow-x: auto;
+      margin: 0.5rem 0 1rem;
+    }
+
+    ul.features-list {
+      margin-left: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    ul.features-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0.6rem 0.8rem;
+      }
+      .controls-center {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .brand-title {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <div class="brand">
+      <!-- Jupyter Logo SVG -->
+      <svg viewBox="0 0 44 50">
+        <path d="M22 0C14.7 0 8.3 3.6 4.3 9.3C5.5 8.9 6.8 8.6 8.1 8.6C14.7 8.6 20.2 13.5 21 19.9C21.3 19.9 21.7 19.9 22 19.9C27.5 19.9 32.2 16.5 34.2 11.6C30.9 4.6 23.9 0 22 0Z" fill="#F37626"/>
+        <path d="M22 50C29.3 50 35.7 46.4 39.7 40.7C38.5 41.1 37.2 41.4 35.9 41.4C29.3 41.4 23.8 36.5 23 30.1C22.7 30.1 22.3 30.1 22 30.1C16.5 30.1 11.8 33.5 9.8 38.4C13.1 45.4 20.1 50 22 50Z" fill="#F37626"/>
+        <circle cx="8" cy="18" r="4" fill="#9E9E9E"/>
+        <circle cx="36" cy="32" r="4" fill="#9E9E9E"/>
+      </svg>
+      <span class="brand-title">Jupyter Notebook Template</span>
+      <span class="badge">
+        <span class="badge-dot"></span>
+        WebAssembly / Pyodide
+      </span>
+    </div>
+
+    <div class="controls-center">
+      <span class="selector-label">Notebook:</span>
+      <select id="notebookSelector" aria-label="Select Notebook">
+        <option value="welcome.ipynb">Quickstart & Welcome</option>
+        <option value="data_science_demo.ipynb">Data Science & Pandas Demo</option>
+      </select>
+    </div>
+
+    <div class="controls-right">
+      <button id="downloadBtn" class="btn" title="Download current notebook file">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download .ipynb
+      </button>
+
+      <button id="fullscreenBtn" class="btn" title="Toggle Fullscreen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Fullscreen
+      </button>
+
+      <a id="directLink" class="btn" target="_blank" rel="noopener" title="Open directly in dedicated tab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open Standalone
+      </a>
+
+      <button id="guideBtn" class="btn btn-primary" title="View Developer Integration Guide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Embed Guide
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="loader">
+      <div class="spinner"></div>
+      <div class="loader-title">Loading Jupyter Notebook Engine</div>
+      <div class="loader-subtitle">
+        Initializing the Pyodide WebAssembly runtime in your browser. Python code executes 100% locally with zero cloud compute costs.
+      </div>
+    </div>
+    <iframe id="notebookFrame" title="Jupyter Notebook Workspace"></iframe>
+  </main>
+</div>
+
+<!-- Integration Guide Modal -->
+<div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Jupyter Notebook Integration Guide</h2>
+      <button id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <h3>1. How to Embed into Your Own Web App</h3>
+      <p>You can embed this Jupyter workspace into any React, Vue, Svelte, or standard HTML page using an <code>&lt;iframe&gt;</code>:</p>
+      <div class="code-block">&lt;iframe
+  src="https://your-domain.pages.dev/notebooks/index.html?path=welcome.ipynb"
+  width="100%"
+  height="700px"
+  frameborder="0"
+  allow="cross-origin-isolated"
+&gt;&lt;/iframe&gt;</div>
+
+      <h3>2. Key Features</h3>
+      <ul class="features-list">
+        <li><strong>Serverless & Zero Cost:</strong> Uses Pyodide (WASM) to execute Python in the user's browser. No JupyterHub, Docker, or Kubernetes clusters required.</li>
+        <li><strong>Pre-installed Scientific Stack:</strong> Includes NumPy, Pandas, Matplotlib, SymPy, and standard library modules out of the box.</li>
+        <li><strong>Cloudflare Pages Optimized:</strong> Static assets are configured with appropriate caching headers in <code>_headers</code>.</li>
+      </ul>
+
+      <h3>3. Adding New Pre-loaded Notebooks</h3>
+      <p>Place any <code>.ipynb</code> file into the <code>files/</code> directory and add an entry in <code>api/contents/all.json</code>. You can then reference it directly using the query parameter <code>?path=your_file.ipynb</code>.</p>
+
+      <h3>4. Cloudflare Pages Deployment</h3>
+      <p>Deploy in seconds using Wrangler CLI or GitHub integration:</p>
+      <div class="code-block">npx wrangler pages deploy . --project-name=your-project-name</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const selector = document.getElementById('notebookSelector');
+    const frame = document.getElementById('notebookFrame');
+    const loader = document.getElementById('loader');
+    const directLink = document.getElementById('directLink');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const guideBtn = document.getElementById('guideBtn');
+    const guideModal = document.getElementById('guideModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function getNotebookUrl(filename) {
+      return 'notebooks/index.html?path=' + encodeURIComponent(filename);
+    }
+
+    function switchNotebook(filename) {
+      loader.classList.remove('hidden');
+      const url = getNotebookUrl(filename);
+      frame.src = url;
+      directLink.href = url;
+    }
+
+    // Hide loader once the notebook frame loads
+    frame.addEventListener('load', function () {
+      setTimeout(function () {
+        loader.classList.add('hidden');
+      }, 600);
+    });
+
+    selector.addEventListener('change', function (e) {
+      switchNotebook(e.target.value);
+    });
+
+    // Download current notebook
+    downloadBtn.addEventListener('click', function () {
+      const activeFile = selector.value;
+      const downloadUrl = 'files/' + activeFile;
+      const a = document.createElement('a');
+      a.href = downloadUrl;
+      a.download = activeFile;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    // Fullscreen toggle
+    fullscreenBtn.addEventListener('click', function () {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function (err) {
+          console.warn('Fullscreen request failed:', err);
+        });
+      } else {
+        document.exitFullscreen().catch(function (err) {
+          console.warn('Exit fullscreen failed:', err);
+        });
+      }
+    });
+
+    // Guide Modal
+    guideBtn.addEventListener('click', function () {
+      guideModal.classList.add('active');
+    });
+
+    closeModalBtn.addEventListener('click', function () {
+      guideModal.classList.remove('active');
+    });
+
+    guideModal.addEventListener('click', function (e) {
+      if (e.target === guideModal) {
+        guideModal.classList.remove('active');
+      }
+    });
+
+    // Keyboard escape to close modal
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && guideModal.classList.contains('active')) {
+        guideModal.classList.remove('active');
+      }
+    });
+
+    // Initial load
+    const initialNotebook = selector.value || 'welcome.ipynb';
+    switchNotebook(initialNotebook);
+  })();
+</script>
+
+</body>
+</html>

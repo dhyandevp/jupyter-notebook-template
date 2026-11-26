@@ -1,0 +1,16 @@
+# Cloudflare Pages / Netlify headers.
+# Cache static bundles and Pyodide WebAssembly binaries so loads are near-instant.
+/static/pyodide/*
+  Cache-Control: public, max-age=86400
+/build/*
+  Cache-Control: public, max-age=86400
+/extensions/*
+  Cache-Control: public, max-age=86400
+/static/pyodide/pyodide.mjs
+  Content-Type: text/javascript
+/static/pyodide/pyodide.asm.mjs
+  Content-Type: text/javascript
+/static/pyodide/pyodide.asm.wasm
+  Content-Type: application/wasm
+/files/*
+  Cache-Control: no-cache

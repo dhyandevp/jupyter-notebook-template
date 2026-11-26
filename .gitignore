@@ -1,0 +1,26 @@
+# Local backups and archives
+backup/
+*.zip
+*.tar.gz
+
+# Wrangler and Cloudflare
+.wrangler/
+.mf/
+
+# Dependency directories
+node_modules/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+.impeccable/
+
+# Python cache (if any scripts run locally)
+__pycache__/
+*.py[cod]
+.venv/
+env/
