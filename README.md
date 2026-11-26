@@ -2,6 +2,9 @@
 
 A lightweight web integration template embedding in-browser Jupyter notebooks using Pyodide (WebAssembly) and Cloudflare Pages.
 
+- **Live Demo:** [https://jupyterexam.pages.dev](https://jupyterexam.pages.dev)
+- **GitHub:** [https://github.com/dhyandevp/jupyter-notebook-template](https://github.com/dhyandevp/jupyter-notebook-template)
+
 Python executes entirely client-side inside the browser. No remote kernel servers, containers, or backend infrastructure are required.
 
 ## Features
