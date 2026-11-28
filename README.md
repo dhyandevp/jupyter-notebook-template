@@ -77,7 +77,12 @@ To embed the notebook inside an existing application:
      "writable": true
    }
    ```
-3. (Optional) Add an `<option>` entry to `index.html`'s `<select id="notebookSelector">`.
+3. (Optional) Add a tab entry to `index.html`'s `#tabsList`:
+   ```html
+   <button type="button" data-name="example.ipynb" data-path="example.ipynb" class="tab-btn h-full inline-flex items-center pt-[2px] text-neutral-500 hover:text-neutral-800 border-b-2 border-transparent cursor-pointer whitespace-nowrap transition-all">
+     example.ipynb
+   </button>
+   ```
 
 ## Cloudflare Pages Deployment
 
