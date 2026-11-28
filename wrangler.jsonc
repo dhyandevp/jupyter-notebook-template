@@ -14,6 +14,10 @@
     {
       "pattern": "jupyter.dhyandev.sbs",
       "custom_domain": true
+    },
+    {
+      "pattern": "jupiter.dhyandev.sbs",
+      "custom_domain": true
     }
   ]
 }
