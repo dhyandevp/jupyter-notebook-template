@@ -1,29 +1,33 @@
-# Welcome to your Lovable project
+# Jupyter in Browser
 
-This project was built with [Lovable](https://lovable.dev).
+In-browser Jupyter notebooks with Pyodide (WebAssembly). Zero backend servers required.
 
-## Build with Lovable
+## Stack
+- Next.js 15 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Cloudflare Workers via `@opennextjs/cloudflare`
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Getting Started
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+bun run dev
 ```
 
-## Built with
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Build & Preview
+
+```bash
+bun run build
+bun run preview
+```
+
+## Deployment
+
+Deploy directly to Cloudflare Workers:
+```bash
+bun run deploy
+```
