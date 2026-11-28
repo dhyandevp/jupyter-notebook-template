@@ -23,17 +23,41 @@ export function PillLink({ href, children, variant = "primary", arrow, onClick }
   return <a href={href} className={cls} {...(ext ? { target: "_blank", rel: "noreferrer" } : {})}>{inner}</a>;
 }
 
-export function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Reveal({
+  children,
+  className = "",
+  immediate = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  immediate?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(immediate);
   useEffect(() => {
+    if (immediate) return;
     const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setShown(true); io.disconnect(); } }, { rootMargin: "0px 0px -8% 0px" });
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-  return <div ref={ref} className={`reveal ${shown ? "reveal-in" : ""} ${className}`}>{children}</div>;
+  }, [immediate]);
+  return (
+    <div ref={ref} className={`reveal ${shown ? "reveal-in" : ""} ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 const ToastCtx = createContext<(msg: string) => void>(() => {});

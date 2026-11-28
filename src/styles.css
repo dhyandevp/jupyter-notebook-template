@@ -30,8 +30,8 @@
  */
 
 @theme inline {
-  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --color-ink: var(--ink);
   --color-subtle: var(--subtle);
   --color-surface: var(--surface);
@@ -186,70 +186,61 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .card-lift:hover { transform: translateY(-2px); background-color: var(--pill); }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-/* Smooth multi-axis organic float animations with hardware compositing */
+/* Smooth multi-axis organic float animations with pure GPU hardware compositing */
 @keyframes float-1 {
   0%, 100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
-    box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.06), 0 3px 8px -2px rgba(0, 0, 0, 0.03);
   }
   33% {
     transform: translate3d(3px, -13px, 0) rotate(1.2deg);
-    box-shadow: 0 18px 32px -6px rgba(0, 0, 0, 0.09), 0 6px 14px -2px rgba(0, 0, 0, 0.04);
   }
   66% {
     transform: translate3d(-3px, 5px, 0) rotate(-0.8deg);
-    box-shadow: 0 5px 12px -2px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
   }
 }
 
 @keyframes float-2 {
   0%, 100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
-    box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.07), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
   }
   33% {
     transform: translate3d(-4px, 11px, 0) rotate(-1.5deg);
-    box-shadow: 0 5px 12px -2px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
   }
   66% {
     transform: translate3d(4px, -11px, 0) rotate(1deg);
-    box-shadow: 0 20px 36px -6px rgba(0, 0, 0, 0.1), 0 8px 16px -2px rgba(0, 0, 0, 0.05);
   }
 }
 
 @keyframes float-3 {
   0%, 100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
-    box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.06), 0 3px 8px -2px rgba(0, 0, 0, 0.03);
   }
   50% {
     transform: translate3d(5px, -15px, 0) rotate(1deg);
-    box-shadow: 0 22px 38px -6px rgba(0, 0, 0, 0.1), 0 8px 18px -2px rgba(0, 0, 0, 0.05);
   }
+}
+
+.float-1, .float-2, .float-3, .float {
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.07), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .float-1 {
   animation: float-1 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-  will-change: transform;
-  backface-visibility: hidden;
 }
 
 .float-2 {
   animation: float-2 8.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-  will-change: transform;
-  backface-visibility: hidden;
 }
 
 .float-3 {
   animation: float-3 6.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-  will-change: transform;
-  backface-visibility: hidden;
 }
 
 .float {
   animation: float-1 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-  will-change: transform;
-  backface-visibility: hidden;
 }
 
 .float-hover {
@@ -261,8 +252,24 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.18) !important;
 }
 
-@keyframes shimmer { 0% { background-position: -600px 0; } 100% { background-position: 600px 0; } }
-.shimmer { background: linear-gradient(90deg, var(--surface) 0%, var(--pill-hover) 50%, var(--surface) 100%); background-size: 1200px 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+  animation: shimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .float, .float-1, .float-2, .float-3, .shimmer { animation: none; }

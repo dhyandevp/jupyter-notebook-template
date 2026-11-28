@@ -65,6 +65,7 @@ export function FeatureCarousel() {
   const set1Ref = useRef<HTMLDivElement>(null);
 
   const [isPaused, setIsPaused] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
   const periodRef = useRef(0);
   const posRef = useRef(0);
@@ -76,6 +77,23 @@ export function FeatureCarousel() {
   const lastPointerX = useRef(0);
   const lastPointerTime = useRef(0);
   const resumeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Only animate when carousel is visible in viewport to prevent initial load CPU lag
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry?.isIntersecting ?? false);
+      },
+      { rootMargin: "150px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const measurePeriod = useCallback(() => {
     if (set0Ref.current && set1Ref.current) {
@@ -129,6 +147,8 @@ export function FeatureCarousel() {
 
   // Continuous high-precision rAF smooth auto-scroller with momentum coasting
   useEffect(() => {
+    if (!isVisible) return; // Completely pauses rAF when offscreen!
+
     let lastTime: number | null = null;
     let rafId: number;
 
@@ -173,7 +193,7 @@ export function FeatureCarousel() {
 
     rafId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafId);
-  }, [isPaused]);
+  }, [isVisible, isPaused]);
 
   // Handle manual scroll (trackpad, mouse wheel, native touch)
   const handleScroll = () => {
