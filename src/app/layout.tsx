@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     template: "%s | Jupyter in Browser",
   },
   description: DESC,
+  authors: [{ name: "Dhyan Dev", url: "https://dhyandev.sbs" }],
+  creator: "Dhyan Dev",
+  publisher: "Dhyan Dev",
   alternates: {
     canonical: "/",
   },

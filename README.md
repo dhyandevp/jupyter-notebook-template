@@ -31,3 +31,11 @@ Deploy directly to Cloudflare Workers:
 ```bash
 bun run deploy
 ```
+
+## Developer & Contact
+
+- **Portfolio**: [dhyandev.sbs](https://dhyandev.sbs)
+- **Links Hub**: [links.dhyandev.sbs](https://links.dhyandev.sbs)
+- **Blog**: [blog.dhyandev.sbs](https://blog.dhyandev.sbs)
+- **Email**: [dhyandevp@proton.me](mailto:dhyandevp@proton.me)
+

@@ -2,7 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { ArrowRight, CopyIcon } from "./icons";
 
 export const DEMO = "https://jupyterexam.pages.dev";
-export const REPO = "https://github.com/dhyandevp/jupyter-notebook-template";
+export const REPO = "https://github.com/dhyandevp/jupiteronbrowser";
+export const PORTFOLIO = "https://dhyandev.sbs";
+export const LINKS = "https://links.dhyandev.sbs";
+export const BLOG = "https://blog.dhyandev.sbs";
+export const EMAIL = "dhyandevp@proton.me";
+export const CONTACT_URL = "mailto:dhyandevp@proton.me";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-[1262px] px-5 lg:px-0 ${className}`}>{children}</div>;

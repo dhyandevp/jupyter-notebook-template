@@ -1,5 +1,5 @@
 import { CloudIcon, GitHubIcon, JupyterMark, Logo, NetlifyIcon, PythonMark, WasmMark } from "./icons";
-import { CodeBlock, Container, DEMO, PillLink, REPO, Reveal } from "./ui";
+import { BLOG, CodeBlock, Container, DEMO, EMAIL, LINKS, PillLink, PORTFOLIO, REPO, Reveal } from "./ui";
 
 const STEPS = [
   { t: "Run it locally", d: "Serve the folder, then open http://localhost:8080", code: "npx serve .\n# or\npython3 -m http.server 8080" },
@@ -64,9 +64,27 @@ export function FileTree() {
   );
 }
 
-const Tile = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <div className={`float flex size-20 items-center justify-center rounded-[20px] bg-background shadow-sm md:size-24 ${className}`}>{children}</div>
-);
+const Tile = ({
+  children,
+  className = "",
+  variant = 1,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  variant?: 1 | 2 | 3;
+  delay?: number;
+}) => {
+  const floatClass = variant === 2 ? "float-2" : variant === 3 ? "float-3" : "float-1";
+  return (
+    <div
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
+      className={`${floatClass} float-hover flex size-20 items-center justify-center rounded-[22px] border border-hairline/60 bg-background md:size-24 cursor-pointer select-none ${className}`}
+    >
+      {children}
+    </div>
+  );
+};
 
 export function QuoteAndCrossSell() {
   return (
@@ -80,20 +98,39 @@ export function QuoteAndCrossSell() {
             </blockquote>
             <div className="flex items-center gap-3">
               <span className="relative flex size-12 items-center justify-center rounded-full bg-background"><Logo className="h-3.5 w-7 text-ink" /><span className="absolute -bottom-0.5 -right-0.5 size-4 rounded-full border-2 border-surface bg-ink" /></span>
-              <div><p className="text-[15px] font-semibold text-ink">Project README</p><p className="text-[14px] text-subtle">JupyterLite Web Integration</p></div>
+              <div>
+                <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="text-[15px] font-semibold text-ink hover:underline">Dhyan Dev</a>
+                <p className="text-[14px] text-subtle">
+                  <a href={LINKS} target="_blank" rel="noreferrer" className="hover:underline">links.dhyandev.sbs</a>
+                  {" · "}
+                  <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a>
+                </p>
+              </div>
             </div>
           </div>
         </Reveal>
         <Reveal className="relative mt-32 flex min-h-[300px] items-center justify-center">
-          <div className="pointer-events-none absolute left-0 top-1/2 hidden -translate-y-1/2 flex-col md:flex lg:left-10">
-            <Tile className="blur-[1px]"><CloudIcon className="size-10 text-ink" /></Tile>
-            <Tile className="-mt-4 ml-14 [animation-delay:.6s]"><NetlifyIcon className="size-10 text-ink" /></Tile>
-            <Tile className="-mt-4 blur-[1px] [animation-delay:1.2s]"><GitHubIcon className="size-10 text-ink" /></Tile>
+          <div className="absolute left-0 top-1/2 hidden -translate-y-1/2 flex-col md:flex lg:left-8">
+            <Tile variant={1} delay={-1.8} className="opacity-90 scale-95 blur-[0.4px]">
+              <CloudIcon className="size-10 text-ink" />
+            </Tile>
+            <Tile variant={2} delay={-4.2} className="-mt-4 ml-14 z-10 scale-105">
+              <NetlifyIcon className="size-10 text-ink" />
+            </Tile>
+            <Tile variant={3} delay={-5.6} className="-mt-4 opacity-90 scale-95 blur-[0.4px]">
+              <GitHubIcon className="size-10 text-ink" />
+            </Tile>
           </div>
-          <div className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 flex-col items-end md:flex lg:right-10">
-            <Tile className="blur-[1px] [animation-delay:.3s]"><PythonMark className="size-10" /></Tile>
-            <Tile className="-mt-4 mr-14 [animation-delay:.9s]"><WasmMark className="size-10" /></Tile>
-            <Tile className="-mt-4 blur-[1px] [animation-delay:1.5s]"><JupyterMark className="size-10" /></Tile>
+          <div className="absolute right-0 top-1/2 hidden -translate-y-1/2 flex-col items-end md:flex lg:right-8">
+            <Tile variant={2} delay={-2.4} className="opacity-90 scale-95 blur-[0.4px]">
+              <PythonMark className="size-10" />
+            </Tile>
+            <Tile variant={1} delay={-4.8} className="-mt-4 mr-14 z-10 scale-105">
+              <WasmMark className="size-10" />
+            </Tile>
+            <Tile variant={3} delay={-1.1} className="-mt-4 opacity-90 scale-95 blur-[0.4px]">
+              <JupyterMark className="size-10" />
+            </Tile>
           </div>
           <div className="max-w-md text-center">
             <p className="font-display text-[28px] font-bold tracking-[-0.035em] text-subtle md:text-[36px]">Hosting somewhere else?</p>
@@ -122,17 +159,24 @@ export function ClosingAndFooter() {
           </Reveal>
         </Container>
       </div>
-      <div className="relative h-[260px] overflow-hidden md:h-[420px]">
+      <div className="relative min-h-[260px] overflow-hidden pb-16 md:min-h-[420px]">
         <Container className="relative z-10 flex flex-wrap items-start justify-between gap-6 pt-12">
-          <nav className="flex flex-wrap gap-6 text-[14px] font-medium text-background">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-background">
             <a href={DEMO} target="_blank" rel="noreferrer" className="hover:opacity-70">Live demo</a>
             <a href={REPO} target="_blank" rel="noreferrer" className="hover:opacity-70">GitHub</a>
+            <a href={BLOG} target="_blank" rel="noreferrer" className="hover:opacity-70">Blog</a>
+            <a href={LINKS} target="_blank" rel="noreferrer" className="hover:opacity-70">Links</a>
+            <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="hover:opacity-70">Portfolio</a>
+            <a href={`mailto:${EMAIL}`} className="hover:opacity-70">Contact</a>
             <a href="#embed" className="hover:opacity-70">Embed</a>
             <a href="#quick-start" className="hover:opacity-70">Quick start</a>
           </nav>
-          <p className="text-[13px] text-background/55">Template code: MIT. JupyterLite &amp; Pyodide: Modified BSD.</p>
+          <div className="text-[13px] text-background/60 sm:text-right space-y-1">
+            <p>Developed by <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="text-background underline hover:opacity-80">Dhyan Dev</a> · <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a></p>
+            <p className="text-background/45">Template code: MIT. JupyterLite &amp; Pyodide: Modified BSD.</p>
+          </div>
         </Container>
-        <p aria-hidden className="absolute -bottom-[0.38em] left-[-0.04em] whitespace-nowrap font-display text-[140px] font-bold leading-none tracking-[-0.06em] text-wordmark md:text-[300px] xl:text-[420px]">JupyterLite</p>
+        <p aria-hidden className="absolute -bottom-[0.38em] left-1/2 -translate-x-1/2 whitespace-nowrap text-center font-display text-[140px] font-bold leading-none tracking-[-0.06em] text-wordmark md:text-[300px] xl:text-[420px]">JupyterLite</p>
       </div>
     </footer>
   );

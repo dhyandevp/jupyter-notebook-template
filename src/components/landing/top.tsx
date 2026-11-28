@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BellIcon, BookmarkIcon, ExpandIcon, GitHubIcon, GlobeIcon, JupyterMark, Logo, PythonMark, SearchIcon, WasmMark } from "./icons";
-import { Container, DEMO, PillLink, REPO, Reveal } from "./ui";
+import { EasterEggLogo } from "./logo-easter-egg";
+import { BLOG, Container, DEMO, LINKS, PillLink, PORTFOLIO, REPO, Reveal } from "./ui";
 
 export function StickyNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,11 +15,13 @@ export function StickyNav() {
     <header className={`sticky top-0 z-40 h-[68px] bg-background transition-[border-color] duration-200 border-b ${scrolled ? "border-hairline" : "border-transparent"}`}>
       <Container className="flex h-full items-center justify-between">
         <div className="flex items-center gap-8">
-          <a href="#top" aria-label="JupyterLite Web Integration home" className="text-ink"><Logo className="h-6 w-11" /></a>
-          <nav className="hidden items-center gap-6 text-[16px] font-medium text-ink md:flex">
+          <EasterEggLogo className="h-6 w-11" />
+          <nav className="hidden items-center gap-6 text-[15px] font-medium text-ink md:flex">
             <a href="#features" className="hover:opacity-70">Features</a>
             <a href="#embed" className="hover:opacity-70">Embed</a>
             <a href="#quick-start" className="hover:opacity-70">Quick start</a>
+            <a href={BLOG} target="_blank" rel="noreferrer" className="hover:opacity-70">Blog</a>
+            <a href={LINKS} target="_blank" rel="noreferrer" className="hover:opacity-70">Links</a>
           </nav>
         </div>
         <div className="flex items-center gap-5">
