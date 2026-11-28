@@ -1,0 +1,11 @@
+node_modules
+.output
+dist
+.vinxi
+.wrangler
+.next
+.open-next
+.dev.vars
+.env.local
+.env.*.local
+visual-baseline
