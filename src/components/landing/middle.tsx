@@ -27,9 +27,9 @@ function Cell({ n, code, children }: { n: number; code: string; children?: React
 const CARDS = [
   { w: "w-[300px] md:w-[420px]", chip: "dark", glyph: "np", title: "NumPy", body: <Cell n={1} code={"import numpy as np\nx = np.linspace(0, 1, 5)\nx"}><pre className="font-mono text-ink">array([0.  , 0.25, 0.5 , 0.75, 1.  ])</pre></Cell> },
   { w: "w-[320px] md:w-[570px]", chip: "white", glyph: "pd", title: "Pandas", body: (
-    <Cell n={2} code={'df.groupby("region")["sales"].sum()'}>
-      <table className="w-full text-left font-mono text-[12px]"><thead className="text-subtle"><tr><th className="py-1">region</th><th>sales</th></tr></thead>
-        <tbody className="text-ink">{[["East", "1,240"], ["North", "980"], ["South", "1,515"], ["West", "860"]].map(([a, b]) => <tr key={a} className="border-t border-hairline"><td className="py-1.5">{a}</td><td>{b}</td></tr>)}</tbody></table>
+    <Cell n={2} code={'df.groupby("Category")["Requests"].sum()'}>
+      <table className="w-full text-left font-mono text-[12px]"><thead className="text-subtle"><tr><th className="py-1">Category</th><th>Requests</th></tr></thead>
+        <tbody className="text-ink">{[["DevOps", "3,021"], ["Backend", "1,728"], ["Frontend", "230"]].map(([a, b]) => <tr key={a} className="border-t border-hairline"><td className="py-1.5">{a}</td><td>{b}</td></tr>)}</tbody></table>
     </Cell>) },
   { w: "w-[300px] md:w-[460px]", chip: "dark", glyph: "plt", title: "Matplotlib", body: (
     <Cell n={3} code={"plt.plot(x, np.sin(x))"}>
@@ -103,7 +103,17 @@ export function EmbedSplit() {
                 <div className="border-t border-hairline py-3"><code className="font-mono text-ink">path</code><p className="mt-1 text-subtle">Notebook name in files/</p></div>
                 <div className="border-t border-hairline py-3"><p className="font-medium text-ink">Standalone</p><code className="mt-1 block break-all font-mono text-subtle">/notebooks/index.html?path=&lt;filename&gt;</code></div>
               </div>
-              <div className="h-[420px] w-[280px] shrink-0 rounded-2xl bg-background p-5"><div className="h-3 w-24 rounded-full bg-pill" /><div className="mt-4 h-40 rounded-xl bg-surface" /></div>
+              <div className="h-[420px] w-[280px] shrink-0 rounded-2xl bg-background p-5 text-[13px]">
+                <p className="mb-3 font-semibold text-ink">Security & Isolation</p>
+                <div className="border-t border-hairline py-3">
+                  <code className="font-mono text-ink">cross-origin-isolated</code>
+                  <p className="mt-1 text-subtle">Unlocks SharedArrayBuffer for multithreaded Pyodide compute.</p>
+                </div>
+                <div className="border-t border-hairline py-3">
+                  <p className="font-medium text-ink">Client Execution</p>
+                  <p className="mt-1 text-subtle">Runs 100% in WebAssembly without server costs or queue latency.</p>
+                </div>
+              </div>
             </div>
           </div>
         </Reveal>

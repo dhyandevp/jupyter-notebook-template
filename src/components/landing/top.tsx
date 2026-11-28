@@ -74,7 +74,7 @@ export function ProductFrame() {
   const [failed, setFailed] = useState(false);
   const tabs = [...NOTEBOOKS.filter((n) => n.label.toLowerCase().includes(q.toLowerCase()) || n.desc.toLowerCase().includes(q.toLowerCase())), { id: "standalone", label: "Standalone", path: "welcome.ipynb", desc: "" }];
   const current = tabs.find((t) => t.id === tab) ?? tabs[0]!;
-  const src = `${DEMO}/notebooks/index.html?path=${current.path}`;
+  const src = `${DEMO}/notebooks/?path=${current.path}`;
 
   useEffect(() => { setLoaded(false); setFailed(false); }, [src]);
   useEffect(() => { if (loaded) return; const t = setTimeout(() => setFailed(true), 20000); return () => clearTimeout(t); }, [loaded, src]);
@@ -111,7 +111,7 @@ export function ProductFrame() {
                     <button key={t.id} role="tab" aria-selected={current.id === t.id} onClick={() => setTab(t.id)} className={`whitespace-nowrap border-b-2 pb-3 text-[14px] font-medium transition-colors ${current.id === t.id ? "border-ink text-ink" : "border-transparent text-subtle hover:text-ink"}`}>{t.label}</button>
                   ))}
                 </div>
-                <a href={`${DEMO}/notebooks/index.html?path=${current.path}`} target="_blank" rel="noreferrer" className="mb-3 ml-auto inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[13px] font-medium text-ink hover:bg-surface">
+                <a href={`${DEMO}/notebooks/?path=${current.path}`} target="_blank" rel="noreferrer" className="mb-3 ml-auto inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[13px] font-medium text-ink hover:bg-surface">
                   <ExpandIcon className="size-4" /> Open full screen
                 </a>
               </div>
@@ -123,7 +123,7 @@ export function ProductFrame() {
                     <PillLink href={DEMO}>Open live demo</PillLink>
                   </div>
                 ) : (
-                  <iframe key={src} title={`Live notebook: ${current.label}`} src={src} loading="lazy" allow="cross-origin-isolated" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full border-0" />
+                  <iframe key={src} title={`Live notebook: ${current.label}`} src={src} loading="lazy" allow="cross-origin-isolated; fullscreen" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full border-0" />
                 )}
               </div>
             </div>

@@ -13,6 +13,7 @@ export default tseslint.config(
       ".oj-cache",
       ".next",
       ".open-next",
+      ".wrangler",
       "visual-baseline",
       "scripts",
       "next-env.d.ts",
