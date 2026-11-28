@@ -159,24 +159,42 @@ export function ClosingAndFooter() {
           </Reveal>
         </Container>
       </div>
-      <div className="relative min-h-[260px] overflow-hidden pb-16 md:min-h-[420px]">
-        <Container className="relative z-10 flex flex-wrap items-start justify-between gap-6 pt-12">
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-background">
-            <a href={DEMO} target="_blank" rel="noreferrer" className="hover:opacity-70">Live demo</a>
-            <a href={REPO} target="_blank" rel="noreferrer" className="hover:opacity-70">GitHub</a>
-            <a href={BLOG} target="_blank" rel="noreferrer" className="hover:opacity-70">Blog</a>
-            <a href={LINKS} target="_blank" rel="noreferrer" className="hover:opacity-70">Links</a>
-            <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="hover:opacity-70">Portfolio</a>
-            <a href={`mailto:${EMAIL}`} className="hover:opacity-70">Contact</a>
-            <a href="#embed" className="hover:opacity-70">Embed</a>
-            <a href="#quick-start" className="hover:opacity-70">Quick start</a>
+      <div className="relative min-h-[300px] overflow-hidden pb-14 pt-12 md:min-h-[440px]">
+        <Container className="relative z-10 flex flex-col items-center justify-center text-center gap-6">
+          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] font-medium text-background">
+            <a href={DEMO} target="_blank" rel="noreferrer" className="transition-opacity hover:opacity-70">Live demo</a>
+            <a href={REPO} target="_blank" rel="noreferrer" className="transition-opacity hover:opacity-70">GitHub</a>
+            <a href={BLOG} target="_blank" rel="noreferrer" className="transition-opacity hover:opacity-70">Blog</a>
+            <a href={LINKS} target="_blank" rel="noreferrer" className="transition-opacity hover:opacity-70">Links</a>
+            <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="transition-opacity hover:opacity-70">Portfolio</a>
+            <a href={`mailto:${EMAIL}`} className="transition-opacity hover:opacity-70">Contact</a>
+            <a href="#embed" className="transition-opacity hover:opacity-70">Embed</a>
+            <a href="#quick-start" className="transition-opacity hover:opacity-70">Quick start</a>
           </nav>
-          <div className="text-[13px] text-background/60 sm:text-right space-y-1">
-            <p>Developed by <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="text-background underline hover:opacity-80">Dhyan Dev</a> · <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a></p>
+          <div className="space-y-1.5 text-center text-[13px] text-background/60">
+            <p>
+              Developed by{" "}
+              <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="font-medium text-background underline hover:opacity-80">
+                Dhyan Dev
+              </a>{" "}
+              ·{" "}
+              <a href={`mailto:${EMAIL}`} className="underline hover:text-background">
+                {EMAIL}
+              </a>{" "}
+              ·{" "}
+              <a href={LINKS} target="_blank" rel="noreferrer" className="underline hover:text-background">
+                links.dhyandev.sbs
+              </a>
+            </p>
             <p className="text-background/45">Template code: MIT. JupyterLite &amp; Pyodide: Modified BSD.</p>
           </div>
         </Container>
-        <p aria-hidden className="absolute -bottom-[0.38em] left-1/2 -translate-x-1/2 whitespace-nowrap text-center font-display text-[140px] font-bold leading-none tracking-[-0.06em] text-wordmark md:text-[300px] xl:text-[420px]">JupyterLite</p>
+        <p
+          aria-hidden
+          className="pointer-events-none absolute -bottom-[0.35em] left-1/2 w-full -translate-x-1/2 select-none text-center font-display text-[clamp(64px,14.5vw,270px)] font-bold leading-none tracking-[-0.05em] text-wordmark"
+        >
+          JupyterLite
+        </p>
       </div>
     </footer>
   );
