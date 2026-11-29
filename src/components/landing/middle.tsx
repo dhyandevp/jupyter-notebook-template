@@ -282,7 +282,9 @@ export function FeatureCarousel() {
 
     try {
       (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      // Ignore if pointer capture was already released or not supported
+    }
 
     if (Math.abs(velocityRef.current) > 0.6) {
       isCoastingRef.current = true;

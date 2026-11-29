@@ -9,3 +9,5 @@ dist
 .env.local
 .env.*.local
 visual-baseline
+*.tsbuildinfo
+worker-configuration.d.ts
