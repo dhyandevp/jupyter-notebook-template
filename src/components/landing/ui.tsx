@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { ArrowRight, CopyIcon } from "./icons";
 
 export const DEMO = "https://jupyterexam.pages.dev";
-export const REPO = "https://github.com/dhyandevp/jupiteronbrowser";
+export const REPO = "https://github.com/dhyandevp/jupyter-notebook-template";
 export const PORTFOLIO = "https://dhyandev.sbs";
 export const LINKS = "https://links.dhyandev.sbs";
 export const BLOG = "https://blog.dhyandev.sbs";

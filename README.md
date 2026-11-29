@@ -34,6 +34,7 @@ bun run deploy
 
 ## Developer & Contact
 
+- **GitHub**: [github.com/dhyandevp/jupyter-notebook-template](https://github.com/dhyandevp/jupyter-notebook-template)
 - **Portfolio**: [dhyandev.sbs](https://dhyandev.sbs)
 - **Links Hub**: [links.dhyandev.sbs](https://links.dhyandev.sbs)
 - **Blog**: [blog.dhyandev.sbs](https://blog.dhyandev.sbs)
