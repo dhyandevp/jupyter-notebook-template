@@ -12,6 +12,19 @@
     {}
   </script>
 
+  <!-- Suppress Tailwind CDN production notice in console -->
+  <script>
+    (function () {
+      const origWarn = console.warn;
+      console.warn = function (...args) {
+        if (typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) {
+          return;
+        }
+        origWarn.apply(console, args);
+      };
+    })();
+  </script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -177,28 +190,34 @@
           >
             data_science_demo.ipynb
           </button>
-
-          <!-- Standalone: Inactive state -->
-          <button
-            type="button"
-            data-name="Standalone"
-            data-path=""
-            class="tab-btn h-full inline-flex items-center pt-[2px] text-neutral-500 hover:text-neutral-800 border-b-2 border-transparent cursor-pointer whitespace-nowrap transition-all"
-          >
-            Standalone
-          </button>
         </div>
 
         <span id="noResultsMsg" class="hidden text-[12px] text-neutral-400 italic">No matching notebooks</span>
       </div>
 
-      <!-- Right: Action Button -->
+      <!-- Right: Action Buttons -->
       <div class="flex items-center gap-2 shrink-0">
+        <a
+          id="standaloneBtn"
+          href="notebooks/index.html?path=welcome.ipynb"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-3.5 py-1.5 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50 transition-colors shadow-2xs cursor-pointer focus:outline-none"
+          title="Open active notebook standalone in a new browser tab"
+        >
+          <svg class="w-3.5 h-3.5 stroke-[1.8] text-neutral-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Open Standalone</span>
+        </a>
+
         <button
           id="fullscreenBtn"
           type="button"
-          class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-3.5 py-1.5 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50 transition-colors shadow-2xs cursor-pointer focus:outline-none"
-          title="Open current notebook directly in a new browser tab"
+          class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-3.5 py-1.5 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50 transition-colors shadow-2xs cursor-pointer focus:outline-none"
+          title="Toggle fullscreen view"
         >
           <svg class="w-3.5 h-3.5 stroke-[1.8] text-neutral-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
@@ -260,6 +279,7 @@
       const frame = document.getElementById('notebookFrame');
       const progressBar = document.getElementById('progress-bar');
       const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const standaloneBtn = document.getElementById('standaloneBtn');
       const searchInput = document.getElementById('searchInput');
       const tabsList = document.getElementById('tabsList');
       const tabButtons = tabsList.querySelectorAll('.tab-btn');
@@ -278,10 +298,8 @@
       let isBookmarked = false;
 
       function getNotebookUrl(path) {
-        if (!path) {
-          return 'notebooks/index.html';
-        }
-        return 'notebooks/index.html?path=' + encodeURIComponent(path);
+        const file = (path && path.trim()) ? path.trim() : 'welcome.ipynb';
+        return 'notebooks/index.html?path=' + encodeURIComponent(file);
       }
 
       function updateActiveTabUI(activePath) {
@@ -296,11 +314,15 @@
       }
 
       function switchNotebook(path) {
-        currentPath = path;
+        const file = (path && path.trim()) ? path.trim() : 'welcome.ipynb';
+        currentPath = file;
         progressBar.classList.add('active');
-        const url = getNotebookUrl(path);
+        const url = getNotebookUrl(file);
         frame.src = url;
-        updateActiveTabUI(path);
+        if (standaloneBtn) {
+          standaloneBtn.href = url;
+        }
+        updateActiveTabUI(file);
         updateEmbedSnippet(url);
       }
 
@@ -313,7 +335,11 @@
       frame.addEventListener('load', function () {
         setTimeout(function () {
           progressBar.classList.remove('active');
-        }, 400);
+        }, 300);
+      });
+
+      frame.addEventListener('error', function () {
+        progressBar.classList.remove('active');
       });
 
       // Tab switching click handlers
@@ -324,10 +350,16 @@
         });
       });
 
-      // Open in full screen (opens in new tab)
+      // Open in full screen (or fallback to standalone tab)
       fullscreenBtn.addEventListener('click', function () {
-        const url = getNotebookUrl(currentPath);
-        window.open(url, '_blank', 'noopener,noreferrer');
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(function () {
+            const url = getNotebookUrl(currentPath);
+            window.open(url, '_blank', 'noopener,noreferrer');
+          });
+        } else {
+          document.exitFullscreen().catch(function () {});
+        }
       });
 
       // Filter tabs dynamically via search input
